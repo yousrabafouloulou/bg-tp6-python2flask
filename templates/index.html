@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <table>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+            {% for p in persons %}
+            <tr>
+                <td class="center">{{ loop.index }}</td>
+                <td>{{ p.nom }}</td>
+                <td>{{ p.prenom }}</td>
+                <td class="center">{{ p.points }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="summary">
+            <span>{{ lignes }} ligne(s)</span>
+            <span>Total point(s)= {{ points }}</span>
+        </div>
+
+        <div class="actions">
+            <a href="/dataJson" class="btn btn-console">Console Tableau</a>
+            <a href="/formDelete" class="btn btn-delete">Supprimer</a>
+            <a href="/formAdd" class="btn btn-add">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>
